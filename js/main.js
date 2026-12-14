@@ -6,7 +6,12 @@
   const canvas = hero && hero.querySelector('canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let target = null, cur = null, raf = null, idle = 0;
+  let target = null, cur = null, raf = null, idle = 0, tick = 0;
+  // тёплое свечение прямо под курсором — «источник» света
+  const glow = document.createElement('div');
+  glow.className = 'hero-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  canvas.after(glow);
 
   function fit() {
     const r = canvas.getBoundingClientRect();
@@ -18,46 +23,57 @@
       ctx.fillRect(0, 0, w, h);
     }
   }
-  function erase(px, py, a, k) {
-    const R = 320 * k;
+  // Мазок света: мягкое ядро без чёткой границы + слабый ореол вокруг
+  function blob(px, py, R, a) {
     const g = ctx.createRadialGradient(px, py, 0, px, py, R);
     g.addColorStop(0, 'rgba(0,0,0,' + a + ')');
-    g.addColorStop(0.45, 'rgba(0,0,0,' + a * 0.35 + ')');
+    g.addColorStop(0.2, 'rgba(0,0,0,' + a * 0.8 + ')');
+    g.addColorStop(0.45, 'rgba(0,0,0,' + a * 0.4 + ')');
+    g.addColorStop(0.7, 'rgba(0,0,0,' + a * 0.12 + ')');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     ctx.fillRect(px - R, py - R, R * 2, R * 2);
+  }
+  function erase(px, py, a, k) {
+    blob(px, py, 160 * k, a * 0.12); // ореол — рассеянный свет вокруг
+    blob(px, py, 75 * k, a);         // ядро — сам луч
   }
   function frame() {
     raf = null;
     fit();
     const k = canvas.width / Math.max(1, canvas.getBoundingClientRect().width);
-    // темнота медленно возвращается — получается затухающий след
+    // темнота медленно возвращается — получается затухающий след.
+    // Редкий шаг посильнее нужен, чтобы след догасал до конца
+    // (слишком слабая заливка застревает из-за округления и оставляет дымку).
+    tick++;
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = 'rgba(0,0,0,0.035)';
+    ctx.fillStyle = tick % 12 === 0 ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.01)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (target) {
       const prev = cur || { x: target.x, y: target.y };
       const next = { x: prev.x + (target.x - prev.x) * 0.5, y: prev.y + (target.y - prev.y) * 0.5 };
       ctx.globalCompositeOperation = 'destination-out';
-      const d = Math.hypot(next.x - prev.x, next.y - prev.y), n = Math.max(1, Math.ceil(d / 14));
+      const d = Math.hypot(next.x - prev.x, next.y - prev.y), n = Math.max(1, Math.ceil(d / 6));
       for (let i = 1; i <= n; i++) {
         const t = i / n;
-        erase((prev.x + (next.x - prev.x) * t) * k, (prev.y + (next.y - prev.y) * t) * k, 0.3 / Math.sqrt(n), k);
+        erase((prev.x + (next.x - prev.x) * t) * k, (prev.y + (next.y - prev.y) * t) * k, 0.5 / Math.sqrt(n), k);
       }
       cur = next; idle = 0;
+      glow.style.transform = 'translate(' + next.x + 'px,' + next.y + 'px)';
     } else {
       cur = null; idle++;
     }
-    if (target || idle < 150) start();
+    if (target || idle < 450) start();
   }
   function start() { if (!raf) raf = requestAnimationFrame(frame); }
   function move(e) {
     const r = hero.getBoundingClientRect();
     const p = e.touches && e.touches[0] ? e.touches[0] : e;
     target = { x: p.clientX - r.left, y: p.clientY - r.top };
+    glow.classList.add('on');
     start();
   }
-  function leave() { target = null; start(); }
+  function leave() { target = null; glow.classList.remove('on'); start(); }
 
   fit();
   hero.addEventListener('mousemove', move);
