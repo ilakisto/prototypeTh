@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ниша №Т — твой театральный путь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="index.html" class="logo">НИША №Т</a>
+  <nav class="nav">
+    <a href="#podborki">[ Подборки ]</a><a href="#teatry">[ Театры ]</a><a href="#recenzii">[ Рецензии ]</a><a href="#zhurnal">[ Журнал ]</a>
+  </nav>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input type="text" placeholder="Спектакль, театр, режиссёр" aria-label="Поиск">
+    <span>фильтры</span>
+  </label>
+  <div class="auth">
+    <a href="profile.html">[ Войти ]</a>
+    <a href="profile.html" class="btn-white">Регистрация</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Твой театральный <i>путь</i></h1>
+    <p>Помогаем людям стать частью театрального искусства в современном мире</p>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+  <span class="hero-num">[ 01 ]</span>
+  <div class="hero-hint"><span class="line1">свет укажет путь</span><span class="line2">проведи курсором по сцене</span></div>
+  <span class="hero-scroll">листай вниз ↓</span>
+</section>
+
+<section class="section" id="podborki">
+<div id="coll-grid">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 01 ]</div><h2 class="sec-title">Подборки для вас</h2></div>
+    <span class="sec-link">[ смотреть все → ]</span>
+  </div>
+  <div class="grid">
+      <a href="podborka-mm.html" class="card">
+        <div class="photo"><img src="img/actors.jpg" alt=""><div class="tags"><span class="tag">5 спектаклей</span></div></div>
+        <span class="card-title">Спектакли по «Мастеру и Маргарите»</span>
+        <span class="card-sub">Один роман — пять театров. Сравни, как разные режиссёры читают Булгакова.</span>
+      </a>
+      <button type="button" class="card" data-open-coll="drama">
+        <div class="photo"><img src="img/kitchen.jpg" alt=""><div class="tags"><span class="tag">5 спектаклей</span></div></div>
+        <span class="card-title">Душераздирающие драмы</span>
+        <span class="card-sub">После этих спектаклей хочется молча выйти и позвонить близким.</span>
+      </button>
+      <button type="button" class="card" data-open-coll="date">
+        <div class="photo"><img src="img/moon.jpg" alt=""><div class="tags"><span class="tag">5 спектаклей</span></div></div>
+        <span class="card-title">Спектакли для свидания</span>
+        <span class="card-sub">Лёгкие, красивые, с музыкой — чтобы потом было о чём поговорить.</span>
+      </button>
+      <button type="button" class="card" data-open-coll="modern">
+        <div class="photo"><img src="img/immersive.jpg" alt=""><div class="tags"><span class="tag">5 спектаклей</span></div></div>
+        <span class="card-title">Современное искусство</span>
+        <span class="card-sub">Документальный театр, иммерсив и опера-сериал.</span>
+      </button>
+  </div>
+</div>
+<div class="coll-detail hidden" id="coll-drama">
+  <button type="button" class="back-btn" data-close-coll>[ ← все подборки ]</button>
+  <h2 class="sec-title">Душераздирающие драмы</h2>
+  <p class="lead">После этих спектаклей хочется молча выйти и позвонить близким.</p>
+  <div class="grid">
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/kitchen.jpg" alt="Сын">
+          <div class="tags"><span class="tag">Драма</span><span class="tag">16+</span></div>
+          <span class="rating">★ 9,1</span>
+        </div>
+        <span class="card-title">Сын</span>
+        <span class="card-sub">РАМТ</span>
+        <span class="card-meta">от 1 500 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/classic.jpg" alt="Матросская тишина">
+          <div class="tags"><span class="tag">Драма</span><span class="tag">16+</span></div>
+          <span class="rating">★ 8,7</span>
+        </div>
+        <span class="card-title">Матросская тишина</span>
+        <span class="card-sub">Театр Олега Табакова</span>
+        <span class="card-meta">от 2 000 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/hall.jpg" alt="Дядя Ваня">
+          <div class="tags"><span class="tag">Драма</span><span class="tag">16+</span></div>
+          <span class="rating">★ 9,0</span>
+        </div>
+        <span class="card-title">Дядя Ваня</span>
+        <span class="card-sub">Театр Вахтангова</span>
+        <span class="card-meta">от 2 000 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/dance.jpg" alt="Анна Каренина">
+          <div class="tags"><span class="tag">Пластика</span><span class="tag">16+</span></div>
+          <span class="rating">★ 8,8</span>
+        </div>
+        <span class="card-title">Анна Каренина</span>
+        <span class="card-sub">Театр Вахтангова</span>
+        <span class="card-meta">от 2 500 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/stage.jpg" alt="Преступление и наказание">
+          <div class="tags"><span class="tag">Драма</span><span class="tag">16+</span></div>
+          <span class="rating">★ 8,5</span>
+        </div>
+        <span class="card-title">Преступление и наказание</span>
+        <span class="card-sub">Театр «Модерн»</span>
+        <span class="card-meta">от 800 ₽</span>
+      </a>
+  </div>
+</div>
+<div class="coll-detail hidden" id="coll-date">
+  <button type="button" class="back-btn" data-close-coll>[ ← все подборки ]</button>
+  <h2 class="sec-title">Спектакли для свидания</h2>
+  <p class="lead">Лёгкие, красивые, с музыкой — чтобы потом было о чём поговорить.</p>
+  <div class="grid">
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/moon.jpg" alt="Первое свидание">
+          <div class="tags"><span class="tag">Мюзикл</span><span class="tag">16+</span></div>
+          <span class="rating">★ 8,3</span>
+        </div>
+        <span class="card-title">Первое свидание</span>
+        <span class="card-sub">МДМ</span>
+        <span class="card-meta">от 1 500 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/immersive.jpg" alt="Москва от заката до рассвета">
+          <div class="tags"><span class="tag">Мюзикл</span><span class="tag">18+</span></div>
+          <span class="rating">★ 8,1</span>
+        </div>
+        <span class="card-title">Москва от заката до рассвета</span>
+        <span class="card-sub">Театр «Одеон»</span>
+        <span class="card-meta">от 3 000 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/classic.jpg" alt="Женитьба">
+          <div class="tags"><span class="tag">Комедия</span><span class="tag">12+</span></div>
+          <span class="rating">★ 8,4</span>
+        </div>
+        <span class="card-title">Женитьба</span>
+        <span class="card-sub">Театр Моссовета</span>
+        <span class="card-meta">от 1 500 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/dance.jpg" alt="Молодость всё простит">
+          <div class="tags"><span class="tag">Комедия</span><span class="tag">16+</span></div>
+          <span class="rating">★ 8,0</span>
+        </div>
+        <span class="card-title">Молодость всё простит</span>
+        <span class="card-sub">Театр на Таганке</span>
+        <span class="card-meta">от 2 000 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/hall.jpg" alt="Свадьба">
+          <div class="tags"><span class="tag">Комедия</span><span class="tag">16+</span></div>
+          <span class="rating">★ 7,9</span>
+        </div>
+        <span class="card-title">Свадьба</span>
+        <span class="card-sub">Театр на Таганке</span>
+        <span class="card-meta">от 2 000 ₽</span>
+      </a>
+  </div>
+</div>
+<div class="coll-detail hidden" id="coll-modern">
+  <button type="button" class="back-btn" data-close-coll>[ ← все подборки ]</button>
+  <h2 class="sec-title">Современное искусство</h2>
+  <p class="lead">Документальный театр, иммерсив и опера-сериал.</p>
+  <div class="grid">
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/immersive.jpg" alt="До свадьбы доживёт">
+          <div class="tags"><span class="tag">Иммерсив</span><span class="tag">18+</span></div>
+          <span class="rating">★ 8,2</span>
+        </div>
+        <span class="card-title">До свадьбы доживёт</span>
+        <span class="card-sub">Иммерсивный театр «Морфеус»</span>
+        <span class="card-meta">от 4 000 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/classic.jpg" alt="Барахло">
+          <div class="tags"><span class="tag">Драма</span><span class="tag">18+</span></div>
+          <span class="rating">★ 8,5</span>
+        </div>
+        <span class="card-title">Барахло</span>
+        <span class="card-sub">Театр «Практика»</span>
+        <span class="card-meta">от 1 500 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/kitchen.jpg" alt="Что делать с выгоранием?">
+          <div class="tags"><span class="tag">Док</span><span class="tag">18+</span></div>
+          <span class="rating">★ 8,0</span>
+        </div>
+        <span class="card-title">Что делать с выгоранием?</span>
+        <span class="card-sub">Театр.doc</span>
+        <span class="card-meta">от 1 000 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/stage.jpg" alt="Иранская конференция">
+          <div class="tags"><span class="tag">Драма</span><span class="tag">16+</span></div>
+          <span class="rating">★ 8,6</span>
+        </div>
+        <span class="card-title">Иранская конференция</span>
+        <span class="card-sub">Театр Наций</span>
+        <span class="card-meta">от 2 500 ₽</span>
+      </a>
+      <a href="card.html" class="card">
+        <div class="photo">
+          <img src="img/dance.jpg" alt="Сверлийцы">
+          <div class="tags"><span class="tag">Опера</span><span class="tag">12+</span></div>
+          <span class="rating">★ 7,9</span>
+        </div>
+        <span class="card-title">Сверлийцы</span>
+        <span class="card-sub">Электротеатр «Станиславский»</span>
+        <span class="card-meta">от 1 000 ₽</span>
+      </a>
+  </div>
+</div>
+</section>
+
+<section class="section" id="teatry">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 02 ]</div><h2 class="sec-title">Театры</h2></div>
+    <span class="sec-link">[ все театры → ]</span>
+  </div>
+  <div class="grid">
+      <button type="button" class="card" data-kind="classic">
+        <div class="photo"><img src="img/hall.jpg" alt=""><div class="tags"><span class="tag">5 театров</span></div></div>
+        <span class="card-title">Классические театры</span>
+        <span class="card-sub">Большие сцены и проверенный временем репертуар.</span>
+      </button>
+      <button type="button" class="card" data-kind="modern">
+        <div class="photo"><img src="img/classic.jpg" alt=""><div class="tags"><span class="tag">5 театров</span></div></div>
+        <span class="card-title">Современные театры</span>
+        <span class="card-sub">Новая драма, эксперимент и документальный театр.</span>
+      </button>
+      <button type="button" class="card" data-kind="puppet">
+        <div class="photo"><img src="img/moon.jpg" alt=""><div class="tags"><span class="tag">4 театров</span></div></div>
+        <span class="card-title">Кукольные театры</span>
+        <span class="card-sub">Не только для детей: куклы, тени и предметы.</span>
+      </button>
+      <button type="button" class="card" data-kind="ballet">
+        <div class="photo"><img src="img/dance.jpg" alt=""><div class="tags"><span class="tag">4 театров</span></div></div>
+        <span class="card-title">Где показывают балет</span>
+        <span class="card-sub">Классический и современный балет.</span>
+      </button>
+  </div>
+  <div class="theatre-list hidden" id="kind-classic">
+    <h3>Классические театры</h3>
+    <div class="theatre-row"><div><span class="name">Малый театр</span><span class="desc">Один из старейших драматических театров России — «дом Островского».</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр Вахтангова</span><span class="desc">Большой драматический театр на Арбате.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">МХАТ им. Горького</span><span class="desc">Тот самый МХАТ, на Тверском бульваре.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр им. Моссовета</span><span class="desc">Классика и звёздные составы в саду «Аквариум».</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Ленком Марка Захарова</span><span class="desc">Театр, где идёт рок-опера «Юнона и Авось».</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+  </div>
+  <div class="theatre-list hidden" id="kind-modern">
+    <h3>Современные театры</h3>
+    <div class="theatre-row"><div><span class="name">Театр «Практика»</span><span class="desc">Камерная сцена современной драмы.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр.doc</span><span class="desc">Документальный театр: спектакли по реальным историям.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Электротеатр «Станиславский»</span><span class="desc">Экспериментальная площадка на Тверской.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр Наций</span><span class="desc">Большие постановки с приглашёнными режиссёрами.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Центр им. Мейерхольда</span><span class="desc">Площадка для экспериментального театра.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+  </div>
+  <div class="theatre-list hidden" id="kind-puppet">
+    <h3>Кукольные театры</h3>
+    <div class="theatre-row"><div><span class="name">Театр кукол им. С. В. Образцова</span><span class="desc">Один из самых известных кукольных театров мира.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр «Тень»</span><span class="desc">Камерный театр кукол и предметов.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Московский театр кукол</span><span class="desc">Спектакли для детей и взрослых.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр «Огниво»</span><span class="desc">Кукольный театр в Мытищах.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+  </div>
+  <div class="theatre-list hidden" id="kind-ballet">
+    <h3>Где показывают балет</h3>
+    <div class="theatre-row"><div><span class="name">Большой театр</span><span class="desc">Главная балетная сцена страны.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">МАМТ им. Станиславского и Немировича-Данченко</span><span class="desc">Опера и балет на Большой Дмитровке.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Кремлёвский балет</span><span class="desc">Балетная труппа, выступающая в Кремлёвском дворце.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+    <div class="theatre-row"><div><span class="name">Театр классического балета Н. Касаткиной и В. Василёва</span><span class="desc">Классика и авторские балеты.</span></div><span class="muted">[ спектакли — скоро ]</span></div>
+  </div>
+</section>
+
+<section class="section" id="recenzii">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 03 ]</div><h2 class="sec-title">Рецензии недели</h2></div>
+    <span class="sec-link">[ все рецензии → ]</span>
+  </div>
+  <div class="reviews">
+    <a href="card.html" class="review">
+      <div class="review-top"><img src="img/kitchen.jpg" alt=""><div><span class="review-title">Сын</span><span class="muted" style="font-size:13px">РАМТ</span></div></div>
+      <span class="stars">★★★★★</span>
+      <p>Вышла и минут десять просто сидела на лавочке. Спектакль о том, как трудно вовремя услышать близкого человека.</p>
+      <div class="review-foot"><span>— Вера</span><span>♥ 214</span></div>
+    </a>
+    <a href="card.html" class="review">
+      <div class="review-top"><img src="img/actors.jpg" alt=""><div><span class="review-title">Мастер и Маргарита</span><span class="muted" style="font-size:13px">Мастерская Петра Фоменко</span></div></div>
+      <span class="stars">★★★½</span>
+      <p>Очень близко к тексту. Свита — восторг, а Маргарита показалась холодноватой.</p>
+      <div class="review-foot"><span>— Тимур</span><span>♥ 96</span></div>
+    </a>
+    <a href="card.html" class="review">
+      <div class="review-top"><img src="img/dance.jpg" alt=""><div><span class="review-title">Анна Каренина</span><span class="muted" style="font-size:13px">Театр Вахтангова</span></div></div>
+      <span class="stars">★★★★★</span>
+      <p>Ни одного слова — и всё понятно. Берите партер: с балкона теряется половина.</p>
+      <div class="review-foot"><span>— Оля</span><span>♥ 158</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="zhurnal">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 04 ]</div><h2 class="sec-title">Журнал</h2></div>
+    <span class="sec-link">[ все статьи → ]</span>
+  </div>
+  <div class="journal">
+    <a href="index.html" class="article"><div class="pic"><img src="img/scene.jpg" alt=""></div><span>Билеты, отзывы, оценки: как выбрать спектакль за 10 минут и не пожалеть</span></a>
+    <a href="index.html" class="article"><div class="pic"><img src="img/actors.jpg" alt=""></div><span>Как написать рецензию на спектакль, которую дочитают до конца</span></a>
+    <a href="index.html" class="article"><div class="pic"><img src="img/dance.jpg" alt=""></div><span>Иммерсивный, пластический, документальный: гид по жанрам современного театра</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <nav><span>[ Подборки ]</span><span>[ Театры ]</span><span>[ Рецензии ]</span><span>[ Журнал ]</span><span>[ Telegram ]</span><span>© 2026</span></nav>
+  <div class="big-logo">НИША №Т</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
