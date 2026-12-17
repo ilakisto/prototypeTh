@@ -574,16 +574,16 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   function frame() {
     // след гаснет
     mctx.globalCompositeOperation = 'destination-out';
-    mctx.fillStyle = 'rgba(0,0,0,0.03)';
+    mctx.fillStyle = 'rgba(0,0,0,0.018)';
     mctx.fillRect(0, 0, W, H);
     mctx.globalCompositeOperation = 'source-over';
     if (pos) {
-      const R = Math.max(W, H) * 0.12;
+      const R = Math.max(W, H) * 0.13;
       if (last) { // заполняем промежуток, чтобы след был ровным
         const dx = pos.x - last.x, dy = pos.y - last.y, n = Math.min(12, Math.ceil(Math.hypot(dx, dy) / (R * 0.25)));
-        for (let i = 1; i <= n; i++) blob(last.x + dx * i / n, last.y + dy * i / n, R, 0.16);
-      } else blob(pos.x, pos.y, R, 0.16);
-      blob(pos.x, pos.y, R * 0.8, 0.12);
+        for (let i = 1; i <= n; i++) blob(last.x + dx * i / n, last.y + dy * i / n, R, 0.35);
+      } else blob(pos.x, pos.y, R, 0.35);
+      blob(pos.x, pos.y, R * 0.8, 0.2);
       last = pos;
     }
     ctx.globalCompositeOperation = 'source-over';
@@ -602,7 +602,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
       ctx.fillRect(pos.x - r, pos.y - r, r * 2, r * 2);
     }
     idle++;
-    if (idle < 360) requestAnimationFrame(frame); else running = false;
+    if (idle < 480) requestAnimationFrame(frame); else running = false;
   }
   function start() { idle = 0; if (!running) { running = true; requestAnimationFrame(frame); } }
 
