@@ -350,3 +350,5 @@ a.avatar-small { color: #000; }
 .avatar-big:hover .avatar-change, .avatar-change:focus-within { opacity: 1; }
 .avatar-change input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .avatar-change span { font-family: 'PT Sans', sans-serif; font-size: 13px; color: #fff; }
+.show-info.auth-box #signup h1.sec-title { white-space: nowrap; }
+@media (max-width: 900px) { .show-info.auth-box h1.sec-title, .show-info.auth-box #signup h1.sec-title { white-space: normal; } }
