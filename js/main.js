@@ -432,7 +432,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     },
     'Хочу посмотреть': function () {
       if (!u.want.length) return emptyHtml('Список пока пуст', 'Отмечай спектакли кнопкой «+ Хочу посмотреть», чтобы не терять их в заметках и скриншотах.');
-      return '<div class="grid">' + u.want.map(function (w) {
+      return '<div class="want-grid">' + u.want.map(function (w) {
         return '<a href="' + esc(w.id) + '" class="card"><div class="photo"><img src="' + esc(w.img) + '" alt=""></div>' +
           '<span class="card-title">' + esc(w.title) + '</span><span class="card-meta">' + esc(w.theatre) + '</span></a>';
       }).join('') + '</div>';
@@ -446,7 +446,8 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
       }).join('') + '</div>';
     }
   };
-  function render(tab) { diary.innerHTML = (views[tab] || views['Дневник'])() + prefsHtml; }
+  function render(tab) { diary.innerHTML = (views[tab] || views['Дневник'])(); }
+  if (prefsHtml) bar.insertAdjacentHTML('afterend', '<div class="profile-prefs">' + prefsHtml + '</div>');
   render('Дневник');
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () { render(t.textContent.replace(/[\[\]]/g, '').trim()); });

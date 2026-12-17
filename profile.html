@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Маша — профиль — Ниша №Т</title>
+<title>Профиль — Ниша №Т</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
+<script>try{if(!localStorage.getItem("nisha-session"))location.replace("register.html#login")}catch(e){location.replace("register.html#login")}</script>
 <header class="site-header">
   <a href="index.html" class="logo">НИША №Т</a>
   <nav class="nav">
@@ -20,27 +21,16 @@
     <input type="text" placeholder="Спектакль, театр, режиссёр" aria-label="Поиск">
     <span>фильтры</span>
   </label>
-  <div class="auth"><span class="avatar-small">М</span></div>
+  <div class="auth"><a href="register.html#login">[ Войти ]</a><a href="register.html" class="btn-white">Регистрация</a></div>
 </header>
 <section class="cover">
-  <img src="img/hall.jpg" alt="">
+  <img src="img/scene.jpg" alt="">
   <span class="cover-label">[ профиль ]</span>
-  <div class="cover-who"><span class="avatar-big">М</span><h1>Маша</h1></div>
+  <div class="cover-who"><span class="avatar-big"></span><h1></h1></div>
 </section>
 
-<div class="profile-bar" id="p-bar">
-  <div class="left">@masha.teatr · Москва · на «Нише» с ноября 2026
-    <span class="privacy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>дневник видят: только друзья</span>
-  </div>
-  <a href="profile.html">[ Редактировать ]</a>
-</div>
-
-<div class="stats" id="p-stats">
-  <div><b>23</b><span>спектакля в дневнике</span></div>
-  <div><b>11</b><span>рецензий</span></div>
-  <div><b>3</b><span>подборки</span></div>
-  <div><b>48</b><span>хочу посмотреть</span></div>
-</div>
+<div class="profile-bar" id="p-bar"></div>
+<div class="stats" id="p-stats"></div>
 
 <nav class="tabs">
   <button type="button" class="tab active">[ Дневник ]</button>
@@ -49,50 +39,12 @@
   <button type="button" class="tab">[ Рецензии ]</button>
 </nav>
 
-<section class="diary" id="p-diary">
-  <div class="year">2026</div>
-  <div class="entry">
-    <div class="date"><b>06</b><span>ДЕК</span></div>
-    <img src="img/kitchen.jpg" alt="Сын">
-    <a href="card.html" class="text"><b>Сын</b><span>РАМТ</span><p>Ушла в полной тишине. Хочу сходить ещё раз — уже с мамой.</p></a>
-    <div class="right"><span>★★★★★</span><span class="tag">рецензия</span></div>
-  </div>
-  <div class="entry">
-    <div class="date"><b>29</b><span>НОЯ</span></div>
-    <img src="img/dance.jpg" alt="Анна Каренина">
-    <a href="card.html" class="text"><b>Анна Каренина</b><span>Театр Вахтангова</span><p>Почти без слов, всё рассказано телом. Сидела на балконе — в следующий раз возьму партер.</p></a>
-    <div class="right"><span>★★★★☆</span><span class="tag">заметка</span></div>
-  </div>
-  <div class="entry">
-    <div class="date"><b>15</b><span>НОЯ</span></div>
-    <img src="img/immersive.jpg" alt="До свадьбы доживёт">
-    <a href="card.html" class="text"><b>До свадьбы доживёт</b><span>Иммерсивный театр «Морфеус»</span><p>Весело в компании, одной было бы неловко. Удобная обувь обязательна.</p></a>
-    <div class="right"><span>★★★☆☆</span><span class="tag">заметка</span></div>
-  </div>
-  <div class="entry">
-    <div class="date"><b>02</b><span>НОЯ</span></div>
-    <img src="img/classic.jpg" alt="Евгений Онегин">
-    <a href="card.html" class="text"><b>Евгений Онегин</b><span>Театр Вахтангова</span><p>Два Онегина — молодой и постаревший — и это работает. Красивее, чем ожидала.</p></a>
-    <div class="right"><span>★★★★★</span><span class="tag">рецензия</span></div>
-  </div>
-</section>
-
-<section class="section" id="p-lists" style="padding-top:0; padding-bottom:96px">
-  <div class="sec-head">
-    <div style="display:flex; align-items:flex-end; gap:24px"><span class="sec-num">[ 02 ]</span><h2 class="sec-title" style="margin:0">Мои подборки</h2></div>
-    <a href="profile.html" class="sec-link">[ + новая подборка ]</a>
-  </div>
-  <div class="lists">
-    <div class="list-card"><div class="mosaic"><img src="img/kitchen.jpg" alt=""><img src="img/moon.jpg" alt=""><img src="img/dance.jpg" alt=""></div><b>Иду одна</b><span>7 спектаклей · видна друзьям</span></div>
-    <div class="list-card"><div class="mosaic"><img src="img/classic.jpg" alt=""><img src="img/stage.jpg" alt=""><img src="img/hall.jpg" alt=""></div><b>Для первого раза в театре</b><span>5 спектаклей · открыта всем</span></div>
-    <div class="list-card"><div class="mosaic"><img src="img/dance.jpg" alt=""><img src="img/immersive.jpg" alt=""><img src="img/actors.jpg" alt=""></div><b>Пластика и тело</b><span>4 спектакля · только мне</span></div>
-  </div>
-</section>
+<section class="diary" id="p-diary"></section>
 
 <footer class="small-footer">
   <a href="index.html" class="logo">НИША №Т</a>
   <span class="muted">© 2026</span>
 </footer>
-<script src="js/main.js?v=11"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>
