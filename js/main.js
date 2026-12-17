@@ -549,6 +549,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   img.after(cv);
   const ctx = cv.getContext('2d');
   const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+  const glow = document.createElement('canvas'), gctx = glow.getContext('2d');
   let W = 0, H = 0, dpr = 1, running = false, idle = 0, last = null, pos = null;
 
   function size() {
@@ -574,7 +575,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   function frame() {
     // след гаснет
     mctx.globalCompositeOperation = 'destination-out';
-    mctx.fillStyle = 'rgba(0,0,0,0.045)';
+    mctx.fillStyle = 'rgba(0,0,0,0.022)';
     mctx.fillRect(0, 0, W, H);
     mctx.globalCompositeOperation = 'source-over';
     if (pos) {
@@ -591,8 +592,20 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     drawCover();
     ctx.globalCompositeOperation = 'destination-in';
     ctx.drawImage(mask, 0, 0);
+    // тёплое свечение — чтобы луч был виден и на чёрном фоне
+    if (glow.width !== W || glow.height !== H) { glow.width = W; glow.height = H; }
+    gctx.globalCompositeOperation = 'source-over';
+    gctx.clearRect(0, 0, W, H);
+    gctx.drawImage(mask, 0, 0);
+    gctx.globalCompositeOperation = 'source-in';
+    gctx.fillStyle = 'rgb(255, 196, 120)';
+    gctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.4;
+    ctx.drawImage(glow, 0, 0);
+    ctx.globalAlpha = 1;
     idle++;
-    if (idle < 160) requestAnimationFrame(frame); else running = false;
+    if (idle < 360) requestAnimationFrame(frame); else running = false;
   }
   function start() { idle = 0; if (!running) { running = true; requestAnimationFrame(frame); } }
 
