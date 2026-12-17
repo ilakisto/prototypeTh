@@ -578,7 +578,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     mctx.fillRect(0, 0, W, H);
     mctx.globalCompositeOperation = 'source-over';
     if (pos) {
-      const R = Math.max(W, H) * 0.2;
+      const R = Math.max(W, H) * 0.12;
       if (last) { // заполняем промежуток, чтобы след был ровным
         const dx = pos.x - last.x, dy = pos.y - last.y, n = Math.min(12, Math.ceil(Math.hypot(dx, dy) / (R * 0.25)));
         for (let i = 1; i <= n; i++) blob(last.x + dx * i / n, last.y + dy * i / n, R, 0.16);
