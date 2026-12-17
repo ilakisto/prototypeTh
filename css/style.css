@@ -268,7 +268,8 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Регистрация / вход ---------- */
-.auth-photo { position: sticky; top: 24px; }
+.avatar-pick { flex: 0 0 300px; position: sticky; top: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.avatar-pick[hidden] { display: none; }
 .auth-box { max-width: 720px; }
 .auth-tabs { display: flex; gap: 24px; font-size: 15px; }
 .auth-tab { background: none; border: 0; padding: 0; color: #8c8c8c; font: inherit; cursor: pointer; }
@@ -298,7 +299,7 @@ button { font: inherit; color: inherit; }
 .auth-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .auth-actions .buy { border: 0; cursor: pointer; font-family: 'PT Sans', sans-serif; }
 @media (max-width: 700px) {
-  .auth-photo { display: none; }
+  .avatar-pick { position: static; flex-basis: 100%; }
   .field { grid-template-columns: 110px minmax(0, 1fr); }
 }
 
@@ -332,3 +333,20 @@ a.avatar-small { color: #000; }
 .profile-prefs .empty-prefs { padding: 0; flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
 @media (max-width: 900px) { .want-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .profile-prefs { padding: 0 20px 24px; } }
+
+/* аватарка */
+.avatar-drop { position: relative; display: block; width: 240px; height: 240px; border-radius: 50%; border: 1px dashed #666; cursor: pointer; overflow: hidden; }
+.avatar-drop:hover, .avatar-drop.over { border-color: #fff; }
+.avatar-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.avatar-drop:focus-within { outline: 1px solid #fff; outline-offset: 4px; }
+.avatar-preview { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.avatar-preview b { font-family: 'PT Serif', serif; font-weight: 400; font-size: 64px; line-height: 1; }
+.avatar-preview small { font-size: 15px; }
+.avatar-preview img, .avatar-big img, .avatar-small img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: grayscale(1); display: block; }
+.avatar-hint { margin: 0; font-size: 14px; line-height: 1.5; color: #8c8c8c; }
+.avatar-small { overflow: hidden; }
+.avatar-big { position: relative; overflow: hidden; }
+.avatar-change { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px; cursor: pointer; opacity: 0; transition: opacity .2s; background: linear-gradient(transparent 55%, rgba(0,0,0,.6)); }
+.avatar-big:hover .avatar-change, .avatar-change:focus-within { opacity: 1; }
+.avatar-change input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.avatar-change span { font-family: 'PT Sans', sans-serif; font-size: 13px; color: #fff; }

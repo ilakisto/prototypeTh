@@ -183,13 +183,31 @@ const Nisha = (function () {
 const esc = function (t) { const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
 const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const MON = ['ЯНВ','ФЕВ','МАР','АПР','МАЙ','ИЮН','ИЮЛ','АВГ','СЕН','ОКТ','НОЯ','ДЕК'];
+
+// фото → квадрат 320×320, JPEG (чтобы поместилось в память браузера)
+function readAvatar(file, done) {
+  if (!file || !/^image\//.test(file.type)) { done(null, 'Это не картинка — выбери JPG или PNG.'); return; }
+  if (file.size > 15 * 1024 * 1024) { done(null, 'Файл больше 15 МБ — выбери поменьше.'); return; }
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = function () {
+    const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas');
+    c.width = c.height = 320;
+    c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 320, 320);
+    URL.revokeObjectURL(url); done(c.toDataURL('image/jpeg', 0.85), '');
+  };
+  img.onerror = function () { URL.revokeObjectURL(url); done(null, 'Не получилось открыть фото.'); };
+  img.src = url;
+}
+function avatarHtml(u) {
+  return u.avatar ? '<img src="' + u.avatar + '" alt="">' : esc(u.name[0].toUpperCase());
+}
 const stars = function (n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
 const today = function () { return new Date().toISOString().slice(0, 10); };
 
 // ---------- Шапка: аватар, если вошли ----------
 (function () {
   const u = Nisha.current(), auth = document.querySelector('.site-header .auth');
-  if (u && auth) auth.innerHTML = '<a href="profile.html" class="avatar-small" title="Профиль">' + esc(u.name[0].toUpperCase()) + '</a>';
+  if (u && auth) auth.innerHTML = '<a href="profile.html" class="avatar-small" title="Профиль">' + avatarHtml(u) + '</a>';
 })();
 
 // ---------- Регистрация / вход ----------
@@ -200,13 +218,13 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   const done = document.getElementById('done');
   const tabs = document.querySelectorAll('.auth-tab');
 
-  function show(which) {
+  let show = function (which) {
     signup.hidden = which !== 'signup';
     login.hidden = which !== 'login';
     done.hidden = which !== 'done';
     tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.auth === which); });
     document.title = (which === 'login' ? 'Вход' : 'Регистрация') + ' — Ниша №Т';
-  }
+  };
   document.querySelectorAll('[data-auth]').forEach(function (b) {
     b.addEventListener('click', function () {
       show(b.dataset.auth);
@@ -215,6 +233,30 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   });
   if (location.hash === '#login') show('login');
   if (Nisha.current()) location.replace('profile.html');
+
+  // аватарка
+  let avatar = '';
+  const pick = document.getElementById('avatar-pick'), input = document.getElementById('avatar-input');
+  const preview = document.getElementById('avatar-preview'), drop = document.getElementById('avatar-drop');
+  const removeBtn = document.getElementById('avatar-remove'), avErr = document.getElementById('avatar-error');
+  const blankPreview = preview.innerHTML;
+  function setAvatar(file) {
+    readAvatar(file, function (data, err) {
+      avErr.textContent = err;
+      if (!data) return;
+      avatar = data;
+      preview.innerHTML = '<img src="' + data + '" alt="Твоя аватарка">';
+      removeBtn.hidden = false;
+    });
+  }
+  input.addEventListener('change', function () { setAvatar(input.files[0]); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { setAvatar(e.dataTransfer.files[0]); });
+  removeBtn.addEventListener('click', function () { avatar = ''; preview.innerHTML = blankPreview; removeBtn.hidden = true; });
+  const origShow = show;
+  show = function (which) { origShow(which); pick.hidden = which === 'login'; };
+  if (location.hash === '#login') show('login');
 
   function check(form) {
     let msg = '';
@@ -243,7 +285,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     const err = await Nisha.register({
       name: name, email: signup.email.value.trim(),
       kind: pick('kind'), with: pick('with'), price: pick('price')[0] || '',
-      pushkin: signup.pushkin.checked, privacy: pick('privacy')[0] || 'друзья'
+      pushkin: signup.pushkin.checked, privacy: pick('privacy')[0] || 'друзья', avatar: avatar
     }, signup.password.value);
     if (err) { signup.querySelector('.form-error').textContent = err; return; }
     document.getElementById('done-name').textContent = name;
@@ -394,7 +436,15 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
 
   document.title = u.name + ' — профиль — Ниша №Т';
   document.querySelector('.cover-who h1').textContent = u.name;
-  document.querySelector('.avatar-big').innerHTML = letter;
+  const big = document.querySelector('.avatar-big');
+  big.innerHTML = avatarHtml(u) + '<label class="avatar-change" title="Сменить фото"><input type="file" accept="image/*" aria-label="Сменить аватарку"><span>сменить</span></label>';
+  big.querySelector('input').addEventListener('change', function () {
+    readAvatar(this.files[0], function (data, err) {
+      if (!data) return;
+      Nisha.update(function (acc) { acc.avatar = data; });
+      location.reload();
+    });
+  });
   bar.innerHTML = '<div class="left">' + handle + ' · на «Нише» с ' + MONTHS[since.getMonth()] + ' ' + since.getFullYear() +
     '<span class="privacy">' + lock + 'дневник видят: ' + privacy + '</span></div>' +
     '<div class="auth"><a href="#" id="logout">[ Выйти ]</a></div>';
