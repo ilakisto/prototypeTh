@@ -549,7 +549,6 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   img.after(cv);
   const ctx = cv.getContext('2d');
   const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
-  const glow = document.createElement('canvas'), gctx = glow.getContext('2d');
   let W = 0, H = 0, dpr = 1, running = false, idle = 0, last = null, pos = null;
 
   function size() {
@@ -575,7 +574,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   function frame() {
     // след гаснет
     mctx.globalCompositeOperation = 'destination-out';
-    mctx.fillStyle = 'rgba(0,0,0,0.022)';
+    mctx.fillStyle = 'rgba(0,0,0,0.03)';
     mctx.fillRect(0, 0, W, H);
     mctx.globalCompositeOperation = 'source-over';
     if (pos) {
@@ -592,18 +591,16 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     drawCover();
     ctx.globalCompositeOperation = 'destination-in';
     ctx.drawImage(mask, 0, 0);
-    // тёплое свечение — чтобы луч был виден и на чёрном фоне
-    if (glow.width !== W || glow.height !== H) { glow.width = W; glow.height = H; }
-    gctx.globalCompositeOperation = 'source-over';
-    gctx.clearRect(0, 0, W, H);
-    gctx.drawImage(mask, 0, 0);
-    gctx.globalCompositeOperation = 'source-in';
-    gctx.fillStyle = 'rgb(255, 196, 120)';
-    gctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.4;
-    ctx.drawImage(glow, 0, 0);
-    ctx.globalAlpha = 1;
+    // мягкое пятно света только под курсором — видно и на чёрном, но без мутного шлейфа
+    if (pos) {
+      const r = Math.max(W, H) * 0.11, g = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, r);
+      g.addColorStop(0, 'rgba(255, 214, 150, 0.22)');
+      g.addColorStop(0.5, 'rgba(255, 200, 130, 0.08)');
+      g.addColorStop(1, 'rgba(255, 200, 130, 0)');
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = g;
+      ctx.fillRect(pos.x - r, pos.y - r, r * 2, r * 2);
+    }
     idle++;
     if (idle < 360) requestAnimationFrame(frame); else running = false;
   }
