@@ -536,3 +536,73 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     e.preventDefault(); Nisha.logout(); location.href = 'index.html';
   });
 })();
+
+// ---------- Карточка спектакля: свет по фотографии ----------
+// Под курсором фото проявляется в приглушённом тёплом цвете, след плавно гаснет — как прожектор на первом экране.
+(function () {
+  const wrap = document.querySelector('.show-photo');
+  const img = wrap && wrap.querySelector('img');
+  if (!img || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cv = document.createElement('canvas');
+  cv.className = 'photo-light';
+  img.after(cv);
+  const ctx = cv.getContext('2d');
+  const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+  let W = 0, H = 0, dpr = 1, running = false, idle = 0, last = null, pos = null;
+
+  function size() {
+    const r = wrap.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.width = mask.width = Math.round(r.width * dpr);
+    H = cv.height = mask.height = Math.round(r.height * dpr);
+  }
+  function drawCover() { // как object-fit: cover
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!iw) return;
+    const s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  function blob(x, y, r, a) {
+    const g = mctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + a + ')');
+    g.addColorStop(0.45, 'rgba(255,255,255,' + a * 0.55 + ')');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    mctx.fillStyle = g;
+    mctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function frame() {
+    // след гаснет
+    mctx.globalCompositeOperation = 'destination-out';
+    mctx.fillStyle = 'rgba(0,0,0,0.045)';
+    mctx.fillRect(0, 0, W, H);
+    mctx.globalCompositeOperation = 'source-over';
+    if (pos) {
+      const R = Math.max(W, H) * 0.2;
+      if (last) { // заполняем промежуток, чтобы след был ровным
+        const dx = pos.x - last.x, dy = pos.y - last.y, n = Math.min(12, Math.ceil(Math.hypot(dx, dy) / (R * 0.25)));
+        for (let i = 1; i <= n; i++) blob(last.x + dx * i / n, last.y + dy * i / n, R, 0.16);
+      } else blob(pos.x, pos.y, R, 0.16);
+      blob(pos.x, pos.y, R * 0.8, 0.12);
+      last = pos;
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, W, H);
+    drawCover();
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(mask, 0, 0);
+    idle++;
+    if (idle < 160) requestAnimationFrame(frame); else running = false;
+  }
+  function start() { idle = 0; if (!running) { running = true; requestAnimationFrame(frame); } }
+
+  wrap.addEventListener('pointerenter', function () { if (!W) size(); });
+  wrap.addEventListener('pointermove', function (e) {
+    const r = wrap.getBoundingClientRect();
+    if (Math.round(r.width * Math.min(window.devicePixelRatio || 1, 2)) !== W) size();
+    pos = { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr };
+    start();
+  });
+  wrap.addEventListener('pointerleave', function () { pos = null; last = null; start(); });
+  window.addEventListener('resize', function () { W = 0; });
+})();
