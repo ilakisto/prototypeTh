@@ -175,7 +175,16 @@ document.querySelectorAll('.tab').forEach(function (tab) {
     e.preventDefault();
     if (!check(signup)) return;
     const name = signup.name.value.trim();
-    try { localStorage.setItem('nisha-name', name); } catch (err) {}
+    const pick = function (n) { return Array.from(signup.querySelectorAll('[name=' + n + ']:checked')).map(function (i) { return i.value; }); };
+    const user = {
+      name: name,
+      email: signup.email.value.trim(),
+      kind: pick('kind'), with: pick('with'), price: pick('price')[0] || '',
+      pushkin: signup.pushkin.checked,
+      privacy: pick('privacy')[0] || 'друзья',
+      since: new Date().toISOString()
+    };
+    try { localStorage.setItem('nisha-user', JSON.stringify(user)); localStorage.removeItem('nisha-name'); } catch (err) {}
     document.getElementById('done-name').textContent = name;
     show('done');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -186,14 +195,72 @@ document.querySelectorAll('.tab').forEach(function (tab) {
   });
 })();
 
-// ---------- Профиль: имя после регистрации ----------
+// ---------- Пользователь после регистрации ----------
 (function () {
-  const h = document.querySelector('.cover-who h1');
-  if (!h) return;
-  let name = '';
-  try { name = localStorage.getItem('nisha-name') || ''; } catch (err) {}
-  if (!name) return;
-  h.textContent = name;
-  document.querySelectorAll('.avatar-big, .avatar-small').forEach(function (a) { a.textContent = name[0].toUpperCase(); });
-  document.title = name + ' — профиль — Ниша №Т';
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem('nisha-user') || 'null'); } catch (err) {}
+  try { // зарегистрировались в прошлой версии — сохранено только имя
+    const old = localStorage.getItem('nisha-name');
+    if (!user && old) { user = { name: old, privacy: 'друзья', since: new Date().toISOString() }; localStorage.setItem('nisha-user', JSON.stringify(user)); localStorage.removeItem('nisha-name'); }
+  } catch (err) {}
+  if (!user || !user.name) return;
+  const esc = function (t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  const letter = esc(user.name[0].toUpperCase());
+
+  // шапка на всех страницах: вместо «Войти / Регистрация» — аватар
+  const auth = document.querySelector('.site-header .auth');
+  if (auth) auth.innerHTML = '<a href="profile.html" class="avatar-small" title="Профиль">' + letter + '</a>';
+
+  if (!document.getElementById('p-bar')) return;
+
+  // профиль нового пользователя — пустой
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const since = new Date(user.since || Date.now());
+  const handle = '@' + esc((user.email || user.name).split('@')[0].toLowerCase());
+  const privacy = { 'только я': 'только я', 'друзья': 'только друзья', 'все': 'все' }[user.privacy] || 'только друзья';
+  const lock = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+
+  document.title = user.name + ' — профиль — Ниша №Т';
+  document.querySelector('.cover-who h1').textContent = user.name;
+  document.querySelector('.avatar-big').innerHTML = letter;
+
+  document.getElementById('p-bar').innerHTML =
+    '<div class="left">' + handle + ' · на «Нише» с ' + months[since.getMonth()] + ' ' + since.getFullYear() +
+    '<span class="privacy">' + lock + 'дневник видят: ' + privacy + '</span></div>' +
+    '<div class="auth"><a href="register.html">[ Редактировать ]</a><a href="#" id="logout">[ Выйти ]</a></div>';
+
+  document.getElementById('p-stats').innerHTML =
+    '<div><b>0</b><span>спектаклей в дневнике</span></div><div><b>0</b><span>рецензий</span></div>' +
+    '<div><b>0</b><span>подборок</span></div><div><b>0</b><span>хочу посмотреть</span></div>';
+
+  const prefs = [].concat(user.kind || [], user.with || [], user.price ? [user.price] : [], user.pushkin ? ['Пушкинская карта'] : []);
+  const empty = {
+    'Дневник': ['Дневник пока пуст', 'Сходил(а) на спектакль — найди его на «Нише» и нажми «Уже посмотрел(а)». Здесь появятся дата, оценка и твоя заметка.'],
+    'Хочу посмотреть': ['Список пока пуст', 'Отмечай спектакли кнопкой «+ Хочу посмотреть», чтобы не терять их в заметках и скриншотах.'],
+    'Подборки': ['Подборок пока нет', 'Собери свою подборку — например, «Иду одна» или «Для первого раза в театре» — и реши, кто её увидит.'],
+    'Рецензии': ['Рецензий пока нет', 'После спектакля напиши пару слов — без спойлеров. Так другим будет проще выбрать.']
+  };
+  const diary = document.getElementById('p-diary');
+  function render(tab) {
+    const e = empty[tab] || empty['Дневник'];
+    diary.innerHTML =
+      '<div class="empty-state"><h2 class="sec-title" style="margin:0">' + e[0] + '</h2><p>' + e[1] + '</p>' +
+      '<div class="auth-actions"><a href="index.html#podborki" class="buy">Смотреть подборки</a>' +
+      '<a href="podborka-mm.html" class="btn-outline">[ Начать с «Мастера и Маргариты» ]</a></div></div>' +
+      (prefs.length ? '<div class="empty-prefs"><span class="sec-num">[ твоя ниша ]</span><div class="chips">' +
+        prefs.map(function (p) { return '<span class="chip">' + esc(p) + '</span>'; }).join('') +
+        '</div><p class="muted">По этим ответам мы соберём первую подборку для тебя.</p></div>' : '');
+  }
+  render('Дневник');
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { render(t.textContent.replace(/[\[\]]/g, '').trim()); });
+  });
+  const lists = document.getElementById('p-lists');
+  if (lists) lists.remove();
+
+  document.getElementById('logout').addEventListener('click', function (e) {
+    e.preventDefault();
+    try { localStorage.removeItem('nisha-user'); } catch (err) {}
+    location.href = 'index.html';
+  });
 })();
