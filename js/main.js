@@ -350,34 +350,51 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     return f;
   }
 
-  // Уже посмотрел(а)
-  const seenLink = Array.from(info.querySelectorAll('a')).find(function (a) { return /Уже посмотрел/.test(a.textContent); });
-  if (seenLink) {
+  // Уже посмотрел(а) — кнопка рядом с «Хочу посмотреть», форма под кнопками
+  const seenBtn = document.querySelector('.actions .seen-btn');
+  if (seenBtn) {
     const box = document.createElement('div');
-    seenLink.replaceWith(box);
-    const paintSeen = function () {
+    box.className = 'seen-box';
+    seenBtn.closest('.actions').after(box);
+    seenBtn.href = '#';
+    const openForm = function () {
       const d = has('diary');
-      box.innerHTML = d
-        ? '<span class="saved">✓ В дневнике · ' + new Date(d.date).getDate() + ' ' + MONTHS[new Date(d.date).getMonth()] + ' · ' + stars(d.rate) + '</span> <a href="profile.html" style="font-size:14px">[ открыть дневник ]</a>'
-        : '<a href="#" style="font-size:14px" data-seen>[ Уже посмотрел(а) — добавить в дневник ]</a>';
-      const open = box.querySelector('[data-seen]');
-      if (open) open.addEventListener('click', function (e) {
-        e.preventDefault();
-        const f = rateForm('diary');
-        box.innerHTML = ''; box.appendChild(f);
-        f.querySelector('[data-cancel]').addEventListener('click', paintSeen);
-        f.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          if (!f.date.value) { f.querySelector('.form-error').textContent = 'Укажи дату.'; return; }
-          Nisha.update(function (acc) {
-            acc.diary = acc.diary.filter(function (x) { return x.id !== show.id; });
-            acc.diary.push(Object.assign({ date: f.date.value, rate: +f.rate.value, text: f.text.value.trim() }, show));
-            acc.want = acc.want.filter(function (x) { return x.id !== show.id; });
-          });
-          paintSeen(); paintWant();
+      const f = rateForm('diary');
+      if (d) { f.date.value = d.date; f.text.value = d.text || ''; f.querySelector('[name=rate][value="' + d.rate + '"]').checked = true; }
+      box.innerHTML = ''; box.appendChild(f);
+      f.querySelector('[data-cancel]').addEventListener('click', paintSeen);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!f.date.value) { f.querySelector('.form-error').textContent = 'Укажи дату.'; return; }
+        Nisha.update(function (acc) {
+          acc.diary = acc.diary.filter(function (x) { return x.id !== show.id; });
+          acc.diary.push(Object.assign({ date: f.date.value, rate: +f.rate.value, text: f.text.value.trim() }, show));
+          acc.want = acc.want.filter(function (x) { return x.id !== show.id; });
         });
+        paintSeen(); paintWant();
       });
     };
+    function paintSeen() {
+      const d = has('diary');
+      seenBtn.textContent = d ? '✓ Посмотрено' : '✓ Уже посмотрел(а)';
+      seenBtn.classList.toggle('on', !!d);
+      box.innerHTML = d
+        ? '<span class="saved">' + new Date(d.date).getDate() + ' ' + MONTHS[new Date(d.date).getMonth()] + ' ' + new Date(d.date).getFullYear() + ' · ' + stars(d.rate) + '</span>' +
+          ' <a href="#" data-edit>[ изменить ]</a> <a href="#" data-del>[ убрать из посмотренного ]</a> <a href="profile.html#seen">[ в профиль ]</a>'
+        : '';
+      const ed = box.querySelector('[data-edit]'), del = box.querySelector('[data-del]');
+      if (ed) ed.addEventListener('click', function (e) { e.preventDefault(); openForm(); });
+      if (del) del.addEventListener('click', function (e) {
+        e.preventDefault();
+        Nisha.update(function (acc) { acc.diary = acc.diary.filter(function (x) { return x.id !== show.id; }); });
+        paintSeen();
+      });
+    }
+    seenBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (has('diary')) return; // уже отмечено — правка через «изменить»
+      openForm();
+    });
     paintSeen();
   }
 
@@ -449,7 +466,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     '<span class="privacy">' + lock + 'дневник видят: ' + privacy + '</span></div>' +
     '<div class="auth"><a href="#" id="logout">[ Выйти ]</a></div>';
   document.getElementById('p-stats').innerHTML =
-    '<div><b>' + u.diary.length + '</b><span>' + plural(u.diary.length, 'спектакль', 'спектакля', 'спектаклей') + ' в дневнике</span></div>' +
+    '<div><b>' + u.diary.length + '</b><span>посмотрено</span></div>' +
     '<div><b>' + u.reviews.length + '</b><span>' + plural(u.reviews.length, 'рецензия', 'рецензии', 'рецензий') + '</span></div>' +
     '<div><b>0</b><span>подборок</span></div>' +
     '<div><b>' + u.want.length + '</b><span>хочу посмотреть</span></div>';
@@ -480,6 +497,14 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
       });
       return html;
     },
+    'Посмотрено': function () {
+      if (!u.diary.length) return emptyHtml('Пока ничего не посмотрено', 'Сходил(а) на спектакль — открой его карточку и нажми «Уже посмотрел(а)». Спектакль появится здесь с твоей оценкой.');
+      return '<div class="want-grid">' + u.diary.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (w) {
+        const dt = new Date(w.date);
+        return '<a href="' + esc(w.id) + '" class="card"><div class="photo"><img src="' + esc(w.img) + '" alt=""><div class="tags"><span class="tag">' + stars(w.rate) + '</span></div></div>' +
+          '<span class="card-title">' + esc(w.title) + '</span><span class="card-meta">' + esc(w.theatre) + ' · ' + dt.getDate() + ' ' + MONTHS[dt.getMonth()] + '</span></a>';
+      }).join('') + '</div>';
+    },
     'Хочу посмотреть': function () {
       if (!u.want.length) return emptyHtml('Список пока пуст', 'Отмечай спектакли кнопкой «+ Хочу посмотреть», чтобы не терять их в заметках и скриншотах.');
       return '<div class="want-grid">' + u.want.map(function (w) {
@@ -498,10 +523,15 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   };
   function render(tab) { diary.innerHTML = (views[tab] || views['Дневник'])(); }
   if (prefsHtml) bar.insertAdjacentHTML('afterend', '<div class="profile-prefs">' + prefsHtml + '</div>');
-  render('Дневник');
-  document.querySelectorAll('.tab').forEach(function (t) {
-    t.addEventListener('click', function () { render(t.textContent.replace(/[\[\]]/g, '').trim()); });
+  const tabs = document.querySelectorAll('.tab');
+  function openTab(name) {
+    tabs.forEach(function (t) { t.classList.toggle('active', t.textContent.replace(/[\[\]]/g, '').trim() === name); });
+    render(name);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { openTab(t.textContent.replace(/[\[\]]/g, '').trim()); });
   });
+  openTab(location.hash === '#seen' ? 'Посмотрено' : 'Дневник');
   document.getElementById('logout').addEventListener('click', function (e) {
     e.preventDefault(); Nisha.logout(); location.href = 'index.html';
   });

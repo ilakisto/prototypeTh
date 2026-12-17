@@ -352,3 +352,7 @@ a.avatar-small { color: #000; }
 .avatar-change span { font-family: 'PT Sans', sans-serif; font-size: 13px; color: #fff; }
 .show-info.auth-box #signup h1.sec-title { white-space: nowrap; }
 @media (max-width: 900px) { .show-info.auth-box h1.sec-title, .show-info.auth-box #signup h1.sec-title { white-space: normal; } }
+.seen-box { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; }
+.seen-box:empty { display: none; }
+.seen-box .mini-form { flex-basis: 100%; }
+.card .tags .tag { letter-spacing: .05em; }
