@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — Ниша №Т</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+<header class="site-header">
+  <a href="index.html" class="logo">НИША №Т</a>
+  <nav class="nav">
+    <a href="index.html#podborki">[ Подборки ]</a><a href="index.html#teatry">[ Театры ]</a><a href="index.html#recenzii">[ Рецензии ]</a><a href="index.html#zhurnal">[ Журнал ]</a>
+  </nav>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input type="text" placeholder="Спектакль, театр, режиссёр" aria-label="Поиск">
+    <span>фильтры</span>
+  </label>
+  <div class="auth">
+    <a href="register.html#login">[ Войти ]</a>
+    <a href="register.html" class="btn-white">Регистрация</a>
+  </div>
+</header>
+
+<section class="show auth-page">
+  <div class="show-photo auth-photo">
+    <img src="img/scene.jpg" alt="Сцена">
+    <div class="tags"><span class="tag">Твоя ниша</span></div>
+  </div>
+
+  <div class="show-info auth-box">
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab active" data-auth="signup">[ Регистрация ]</button>
+      <button type="button" class="auth-tab" data-auth="login">[ Вход ]</button>
+    </div>
+
+    <!-- Регистрация -->
+    <form class="auth-form" id="signup" novalidate>
+      <div>
+        <h1 class="sec-title" style="margin:0">Начни свой<br>театральный путь</h1>
+        <p class="muted auth-lead">Отмечай спектакли, которые хочешь посмотреть, веди дневник и получай подборки под свой вкус.</p>
+      </div>
+
+      <div class="auth-step"><span class="sec-num">[ 01 ]</span> Аккаунт</div>
+      <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="given-name" placeholder="Как к тебе обращаться" required></label>
+      <label class="field"><span>Почта</span><input type="email" name="email" autocomplete="email" placeholder="name@mail.ru" required></label>
+      <label class="field"><span>Пароль</span><input type="password" name="password" autocomplete="new-password" placeholder="Не меньше 8 символов" minlength="8" required></label>
+
+      <div class="auth-step"><span class="sec-num">[ 02 ]</span> Твоя ниша <span class="muted">— можно пропустить</span></div>
+      <div class="q"><p>Какой театр тебе ближе?</p><div class="chips"><label class="chip-check"><input type="checkbox" name="kind" value="классика"><span>классика</span></label><label class="chip-check"><input type="checkbox" name="kind" value="новые прочтения классики"><span>новые прочтения классики</span></label><label class="chip-check"><input type="checkbox" name="kind" value="современный"><span>современный</span></label><label class="chip-check"><input type="checkbox" name="kind" value="камерный"><span>камерный</span></label><label class="chip-check"><input type="checkbox" name="kind" value="пластический"><span>пластический</span></label><label class="chip-check"><input type="checkbox" name="kind" value="мюзиклы"><span>мюзиклы</span></label><label class="chip-check"><input type="checkbox" name="kind" value="балет"><span>балет</span></label><label class="chip-check"><input type="checkbox" name="kind" value="иммерсивный"><span>иммерсивный</span></label></div></div>
+      <div class="q"><p>С кем обычно ходишь?</p><div class="chips"><label class="chip-check"><input type="checkbox" name="with" value="один / одна"><span>один / одна</span></label><label class="chip-check"><input type="checkbox" name="with" value="с друзьями"><span>с друзьями</span></label><label class="chip-check"><input type="checkbox" name="with" value="на свидание"><span>на свидание</span></label><label class="chip-check"><input type="checkbox" name="with" value="с семьёй"><span>с семьёй</span></label></div></div>
+      <div class="q"><p>Комфортная цена билета</p><div class="chips"><label class="chip-check"><input type="radio" name="price" value="до 1 000 ₽"><span>до 1 000 ₽</span></label><label class="chip-check"><input type="radio" name="price" value="1 000–3 000 ₽"><span>1 000–3 000 ₽</span></label><label class="chip-check"><input type="radio" name="price" value="3 000–6 000 ₽"><span>3 000–6 000 ₽</span></label><label class="chip-check"><input type="radio" name="price" value="не важно"><span>не важно</span></label></div></div>
+      <label class="check"><input type="checkbox" name="pushkin"><span>У меня есть Пушкинская карта</span></label>
+
+      <div class="auth-step"><span class="sec-num">[ 03 ]</span> Кто видит твой дневник</div>
+      <div class="chips"><label class="chip-check"><input type="radio" name="privacy" value="только я"><span>только я</span></label><label class="chip-check"><input type="radio" name="privacy" value="друзья" checked><span>друзья</span></label><label class="chip-check"><input type="radio" name="privacy" value="все"><span>все</span></label></div>
+
+      <label class="check"><input type="checkbox" name="agree" required><span>Соглашаюсь с правилами сервиса и обработкой персональных данных</span></label>
+
+      <p class="form-error" aria-live="polite"></p>
+      <div class="auth-actions">
+        <button type="submit" class="buy">Создать профиль</button>
+        <button type="button" class="btn-outline" data-auth="login">[ Уже есть аккаунт ]</button>
+      </div>
+    </form>
+
+    <!-- Вход -->
+    <form class="auth-form" id="login" novalidate hidden>
+      <h1 class="sec-title" style="margin:0">С возвращением</h1>
+      <label class="field"><span>Почта</span><input type="email" name="email" autocomplete="email" placeholder="name@mail.ru" required></label>
+      <label class="field"><span>Пароль</span><input type="password" name="password" autocomplete="current-password" required></label>
+      <a href="#" class="muted" style="font-size:14px">[ Забыли пароль? ]</a>
+      <p class="form-error" aria-live="polite"></p>
+      <div class="auth-actions">
+        <button type="submit" class="buy">Войти</button>
+        <button type="button" class="btn-outline" data-auth="signup">[ Создать аккаунт ]</button>
+      </div>
+    </form>
+
+    <!-- Готово -->
+    <div class="auth-form" id="done" hidden>
+      <h1 class="sec-title" style="margin:0">Готово, <span id="done-name"></span></h1>
+      <p class="auth-lead">Профиль создан. Мы уже собираем первую подборку под твой вкус.</p>
+      <div class="auth-actions">
+        <a href="profile.html" class="buy">Перейти в профиль</a>
+        <a href="index.html#podborki" class="btn-outline">[ Смотреть подборки ]</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="small-footer">
+  <a href="index.html" class="logo">НИША №Т</a>
+  <span class="muted">© 2026</span>
+</footer>
+<script src="js/main.js?v=9"></script>
+</body>
+</html>

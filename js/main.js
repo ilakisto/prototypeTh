@@ -128,3 +128,72 @@ document.querySelectorAll('.tab').forEach(function (tab) {
     tab.classList.add('active');
   });
 });
+
+// ---------- Регистрация / вход ----------
+(function () {
+  const signup = document.getElementById('signup');
+  if (!signup) return;
+  const login = document.getElementById('login');
+  const done = document.getElementById('done');
+  const tabs = document.querySelectorAll('.auth-tab');
+
+  function show(which) {
+    signup.hidden = which !== 'signup';
+    login.hidden = which !== 'login';
+    done.hidden = which !== 'done';
+    tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.auth === which); });
+    document.title = (which === 'login' ? 'Вход' : 'Регистрация') + ' — Ниша №Т';
+  }
+  document.querySelectorAll('[data-auth]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      show(b.dataset.auth);
+      history.replaceState(null, '', b.dataset.auth === 'login' ? '#login' : location.pathname);
+    });
+  });
+  if (location.hash === '#login') show('login');
+
+  function check(form) {
+    let msg = '';
+    form.querySelectorAll('.field').forEach(function (f) { f.classList.remove('bad'); });
+    form.querySelectorAll('.field input').forEach(function (inp) {
+      if (!inp.checkValidity() && !msg) {
+        inp.closest('.field').classList.add('bad');
+        const label = inp.closest('.field').querySelector('span').textContent;
+        msg = inp.validity.valueMissing ? 'Заполни поле «' + label + '».'
+            : inp.type === 'email' ? 'Проверь адрес почты.'
+            : 'Пароль — не меньше 8 символов.';
+        inp.focus();
+      }
+    });
+    const agree = form.querySelector('[name=agree]');
+    if (!msg && agree && !agree.checked) msg = 'Нужно согласие с правилами сервиса.';
+    form.querySelector('.form-error').textContent = msg;
+    return !msg;
+  }
+
+  signup.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!check(signup)) return;
+    const name = signup.name.value.trim();
+    try { localStorage.setItem('nisha-name', name); } catch (err) {}
+    document.getElementById('done-name').textContent = name;
+    show('done');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  login.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (check(login)) location.href = 'profile.html';
+  });
+})();
+
+// ---------- Профиль: имя после регистрации ----------
+(function () {
+  const h = document.querySelector('.cover-who h1');
+  if (!h) return;
+  let name = '';
+  try { name = localStorage.getItem('nisha-name') || ''; } catch (err) {}
+  if (!name) return;
+  h.textContent = name;
+  document.querySelectorAll('.avatar-big, .avatar-small').forEach(function (a) { a.textContent = name[0].toUpperCase(); });
+  document.title = name + ' — профиль — Ниша №Т';
+})();
