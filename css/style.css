@@ -364,3 +364,9 @@ a.avatar-small { color: #000; }
 }
 .show-photo .tags { z-index: 2; }
 .show-photo { cursor: crosshair; }
+
+/* театры: ссылка на сайт театра */
+a.theatre-row { color: #fff; }
+a.theatre-row .go { flex: none; font-size: 15px; color: #8c8c8c; transition: color .2s; }
+a.theatre-row:hover .go, a.theatre-row:focus-visible .go { color: #fff; }
+a.theatre-row:hover .name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
