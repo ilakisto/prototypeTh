@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Ниша №Т">
+  <defs>
+    <!-- лёгкая карандашная фактура: чуть неровный край и редкое зерно -->
+    <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="3 0.8" numOctaves="1" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="grain"/>
+      <feComposite in="d" in2="grain" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#pencil)" fill="#F4E23C">
+    <!-- перекладина: тонкий штрих, толще в начале и сходит на нет к концу -->
+    <path d="M12.5 26.2 C 11.6 24.4, 12.8 23.2, 15 23 C 36 21.4, 60 19.4, 87.5 16.6 C 88.4 16.6, 88.3 17.6, 87.4 17.8 C 60 21.2, 37 23.6, 15.4 26.4 C 14.2 26.6, 13.1 26.7, 12.5 26.2 Z"/>
+    <!-- ножка: тонкая сверху, толще и с закруглением внизу, как нажим карандаша -->
+    <path d="M51.6 20.5 C 52.2 20.3, 52.5 20.9, 52.4 21.8 C 52 44, 51.6 66, 50.9 86.4 C 50.8 89.6, 49.6 91.2, 47.9 91.1 C 46.2 91, 45.7 89.4, 45.9 86.8 C 47.6 66, 49.6 44, 50.9 21.6 C 50.9 21, 51.1 20.6, 51.6 20.5 Z"/>
+  </g>
+</svg>

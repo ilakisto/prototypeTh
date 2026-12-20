@@ -370,3 +370,8 @@ a.theatre-row { color: #fff; }
 a.theatre-row .go { flex: none; font-size: 15px; color: #8c8c8c; transition: color .2s; }
 a.theatre-row:hover .go, a.theatre-row:focus-visible .go { color: #fff; }
 a.theatre-row:hover .name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* логотип: буква Т жёлтым карандашом */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-mark { width: 46px; height: 46px; flex: none; margin: -8px -4px -8px 0; }
+.big-logo .logo-mark { width: 0.8em; height: 0.8em; }
