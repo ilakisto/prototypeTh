@@ -1,4 +1,4 @@
-// Ниша №Т — интерактив сайта
+// Ниша Т — интерактив сайта
 
 // ---------- Первый экран: свет от курсора ----------
 (function heroLight() {
@@ -223,7 +223,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
     login.hidden = which !== 'login';
     done.hidden = which !== 'done';
     tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.auth === which); });
-    document.title = (which === 'login' ? 'Вход' : 'Регистрация') + ' — Ниша №Т';
+    document.title = (which === 'login' ? 'Вход' : 'Регистрация') + ' — Ниша Т';
   };
   document.querySelectorAll('[data-auth]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -451,7 +451,7 @@ const today = function () { return new Date().toISOString().slice(0, 10); };
   const lock = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
   const plural = function (n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; };
 
-  document.title = u.name + ' — профиль — Ниша №Т';
+  document.title = u.name + ' — профиль — Ниша Т';
   document.querySelector('.cover-who h1').textContent = u.name;
   const big = document.querySelector('.avatar-big');
   big.innerHTML = avatarHtml(u) + '<label class="avatar-change" title="Сменить фото"><input type="file" accept="image/*" aria-label="Сменить аватарку"><span>сменить</span></label>';
